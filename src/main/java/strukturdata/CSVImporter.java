@@ -198,7 +198,7 @@ public class CSVImporter {
 
     private static double parseDouble(String nilai) {
         if (nilai == null || nilai.trim().isEmpty()) {
-            return 0;
+            return Double.NaN;
         }
 
         try {
