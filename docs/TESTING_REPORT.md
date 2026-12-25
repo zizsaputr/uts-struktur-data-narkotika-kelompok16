@@ -1,10 +1,11 @@
 # LAPORAN PENGUJIAN APLIKASI
 ## Sistem Pengelolaan Putusan Pengadilan Narkotika
 
-### 1. Tujuan Pengujian
-Pengujian dilakukan untuk memastikan struktur data Linked List dan Queue berjalan dengan benar, proses impor CSV dapat dilakukan, validasi data berfungsi, serta integrasi dan pencatatan aktivitas berjalan sesuai kebutuhan.
+## 1. Tujuan Pengujian
 
-### 2. Hasil Pengujian
+Pengujian dilakukan untuk memastikan seluruh struktur data dan algoritma pada aplikasi berjalan sesuai kebutuhan. Pengujian mencakup Linked List, Queue, Binary Tree, BST, AVL, Graph, BFS, DFS, Kruskal MST, Composite Index, impor CSV, validasi data, dan integrasi aplikasi.
+
+## 2. Pengujian UTS
 
 | No. | Pengujian | Hasil |
 |---|---|---|
@@ -20,9 +21,9 @@ Pengujian dilakukan untuk memastikan struktur data Linked List dan Queue berjala
 | 10 | Pencatatan riwayat aktivitas (Audit) | Berhasil |
 | 11 | Validasi data CSV tidak valid | Berhasil, 8 data ditolak |
 
-### 3. Hasil Pengujian Validasi CSV
+### 2.1 Hasil Pengujian Validasi CSV
 
-Hasil pengujian menunjukkan:
+Hasil pengujian:
 - Data berhasil: 1
 - Data ditolak: 8
 - Data tersimpan: 1
@@ -38,7 +39,7 @@ Jenis kesalahan yang berhasil dideteksi:
 7. Nilai denda negatif.
 8. Jenis narkotika kosong.
 
-### 4. Hasil Pengujian Impor Dataset
+### 2.2 Hasil Pengujian Impor Dataset
 
 Berdasarkan pengujian file `data/putusan-50.csv`:
 - Data berhasil diimpor: 50
@@ -46,10 +47,115 @@ Berdasarkan pengujian file `data/putusan-50.csv`:
 - Total data: 50
 - Invariant: true
 
-### 5. Kesimpulan
+## 3. Pengujian Binary Tree, BST, dan AVL
 
-Berdasarkan pengujian yang telah dilakukan, fungsi-fungsi struktur data dan proses impor serta validasi CSV yang diuji berjalan sesuai hasil yang diharapkan.
+Pengujian dilakukan menggunakan kelas:
+- `AVLPutusanTest`
+- `TreeIntegrationTest`
 
-Pengujian menunjukkan bahwa data dapat ditambahkan, dicari, dihapus, diproses menggunakan Queue, dan diperiksa validitas strukturnya.
+### 3.1 Pengujian Rotasi AVL
 
-**Status pengujian: BERHASIL berdasarkan pengujian yang telah dilaksanakan.**
+Empat kondisi rotasi AVL berhasil diuji:
+
+| Jenis Rotasi | Jumlah Rotasi |
+|---|---:|
+| LL | 1 |
+| RR | 1 |
+| LR | 2 |
+| RL | 2 |
+
+Setelah rotasi, urutan inorder menghasilkan Case ID P001, P002, dan P003. Pengujian pencarian dan penghapusan juga berhasil.
+
+### 3.2 Perbandingan BST dan AVL
+
+Pengujian dilakukan menggunakan 10, 25, dan 50 data putusan.
+
+| Jumlah Data | Tinggi BST | Tinggi AVL | Perbandingan Search BST | Perbandingan Search AVL |
+|---:|---:|---:|---:|---:|
+| 10 | 10 | 4 | 10 | 4 |
+| 25 | 25 | 5 | 25 | 5 |
+| 50 | 50 | 6 | 50 | 6 |
+
+Hasil menunjukkan BST membentuk pohon yang semakin tinggi karena data dimasukkan berdasarkan urutan Case ID. AVL mempertahankan keseimbangan pohon sehingga tinggi dan jumlah perbandingan pencariannya lebih kecil pada pengujian tersebut.
+
+Pada pengujian 50 data, AVL melakukan 44 rotasi. Traversal inorder pada BST dan AVL menghasilkan urutan Case ID yang terurut.
+
+Pengujian penghapusan juga menunjukkan data berhasil dihapus dari BST dan AVL, sementara data pada Linked List utama tetap tersedia.
+
+## 4. Pengujian Graph, BFS, DFS, dan Kruskal MST
+
+Pengujian dilakukan menggunakan kelas:
+- `GraphIntegrationTest`
+- `GraphExperimentTest`
+
+Graph dibangun menggunakan adjacency list dan memiliki bobot pada setiap edge. BFS menggunakan Queue, sedangkan DFS menggunakan rekursi.
+
+### 4.1 Hasil Pengujian Graph
+
+Hasil pengujian terhadap 50 data:
+- Jumlah vertex: 50
+- Jumlah edge: 48
+- BFS dari K-002: K-002, K-003, K-021, K-013, K-011, K-012
+- DFS dari K-002: K-002, K-003, K-021, K-013, K-011, K-012
+
+### 4.2 Hasil Pengujian Kruskal
+
+Hasil pengujian:
+- Edge yang dipilih: 32
+- Jumlah komponen: 18
+- Total bobot: 300.6177 gram
+
+Karena graph tidak terhubung, hasil algoritma Kruskal berupa Minimum Spanning Forest (MSF), bukan satu Minimum Spanning Tree yang menghubungkan seluruh vertex.
+
+### 4.3 Eksperimen Graph
+
+| Jumlah Data | Vertex | Edge | Komponen | Edge Terpilih | Total Bobot |
+|---:|---:|---:|---:|---:|---:|
+| 10 | 10 | 10 | 4 | 6 | 41.8445 gram |
+| 25 | 25 | 27 | 7 | 18 | 223.0063 gram |
+| 50 | 50 | 48 | 18 | 32 | 300.6177 gram |
+
+Jumlah edge terpilih sesuai dengan rumus V - C, yaitu jumlah vertex dikurangi jumlah komponen. Hal ini menunjukkan bahwa hasil MSF membentuk pohon pada setiap komponen yang terhubung.
+
+## 5. Pengujian Composite Index
+
+Composite Index digunakan untuk mencari data berdasarkan kombinasi jenis narkotika dan nama pengadilan.
+
+Pengujian dilakukan dengan masukan:
+- Jenis narkotika: Sabu
+- Pengadilan: Pengadilan Negeri Kendari
+
+Hasil pencarian:
+- Jumlah kombinasi indeks: 2
+- Jumlah data ditemukan: 49
+
+Hasil menunjukkan bahwa pencarian berdasarkan dua atribut dapat menemukan 49 data putusan yang sesuai dengan kriteria pengujian.
+
+## 6. Daftar Kelas Pengujian
+
+Kelas pengujian yang digunakan dalam proyek meliputi:
+
+- `AuditTest`
+- `AddThreeRecordsTest`
+- `CSVImportTest`
+- `CSVValidationTest`
+- `FilterProvenanceTest`
+- `IntegrasiTest`
+- `LinkedListValidationTest`
+- `MainTest`
+- `QueueSearchTest`
+- `QueueTest`
+- `AVLPutusanTest`
+- `TreeIntegrationTest`
+- `GraphIntegrationTest`
+- `GraphExperimentTest`
+
+## 7. Kesimpulan
+
+Berdasarkan pengujian yang telah dilaksanakan, implementasi struktur data dan algoritma pada aplikasi telah menunjukkan hasil sesuai dengan skenario pengujian.
+
+Linked List dan Queue digunakan untuk pengelolaan data dan antrean. Binary Tree, BST, dan AVL digunakan untuk penerapan struktur pohon dan pencarian. Graph digunakan untuk merepresentasikan hubungan antarputusan serta melakukan penelusuran BFS dan DFS. Algoritma Kruskal digunakan untuk membentuk Minimum Spanning Forest pada graph yang tidak terhubung. Composite Index digunakan untuk pencarian berdasarkan kombinasi dua atribut.
+
+Pengujian dilakukan terhadap dataset 50 data putusan serta beberapa ukuran data untuk membandingkan kinerja struktur data.
+
+**Status: Pengujian fitur yang tercantum telah dilaksanakan sesuai hasil yang dicatat dalam laporan ini.**
