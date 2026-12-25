@@ -1110,6 +1110,31 @@ public class PutusanManager {
 
         } while (pilihan != 0);
     }
+    // Menu Composite Index berdasarkan jenis narkotika dan pengadilan
+    private void menuCompositeIndex() {
+        CompositeIndexPutusan indeks = new CompositeIndexPutusan();
+        indeks.bangunIndeks(dataPutusan);
+
+        System.out.println("\n=== COMPOSITE INDEX PUTUSAN ===");
+        System.out.println("Jumlah kombinasi indeks: " + indeks.jumlahKombinasi());
+
+        System.out.print("Masukkan jenis narkotika: ");
+        String jenis = input.nextLine().trim();
+
+        System.out.print("Masukkan nama pengadilan: ");
+        String pengadilan = input.nextLine().trim();
+
+        List<Putusan> hasil = indeks.cari(jenis, pengadilan);
+
+        System.out.println("\n=== HASIL PENCARIAN COMPOSITE INDEX ===");
+        System.out.println("Jenis narkotika: " + jenis);
+        System.out.println("Pengadilan: " + pengadilan);
+        System.out.println("Jumlah ditemukan: " + hasil.size());
+
+        for (Putusan p : hasil) {
+            System.out.println(p);
+        }
+    }
     // Menu utama
     private void jalankan() {
         int pilihan;
@@ -1132,6 +1157,7 @@ public class PutusanManager {
             System.out.println("12. Agregasi statistik");
             System.out.println("13. Graph, BFS, DFS, dan MST");
             System.out.println("14. Binary Tree, BST, dan AVL");
+            System.out.println("15. Composite Index Putusan");
             System.out.println("======================================");
             System.out.print("Pilih menu: ");
 
@@ -1181,6 +1207,9 @@ public class PutusanManager {
                     break;
                 case 14:
                     menuTree();
+                    break;
+                case 15:
+                    menuCompositeIndex();
                     break;
                 default:
                     System.out.println("Pilihan tidak tersedia.");
