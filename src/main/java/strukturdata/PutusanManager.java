@@ -3,6 +3,11 @@ package strukturdata;
 
 import model.Putusan;
 import audit.AuditService;
+import strukturdata.graph.GraphPutusan;
+import strukturdata.graph.KruskalMST;
+import strukturdata.tree.BinaryTree;
+import strukturdata.tree.BSTPutusan;
+import strukturdata.tree.AVLPutusan;
 
 import java.io.IOException;
 import java.time.LocalDate;
@@ -845,6 +850,266 @@ public class PutusanManager {
                 "Menampilkan agregasi statistik dari " + jumlah + " putusan"
         );
     }
+    // Menu Graph, BFS, DFS, dan Minimum Spanning Forest
+    private void menuGraphMST() {
+        GraphPutusan graph = new GraphPutusan();
+        graph.buildFromData(dataPutusan, 2);
+
+        if (graph.jumlahVertex() == 0) {
+            System.out.println("Belum ada data putusan.");
+            return;
+        }
+
+        int pilihan;
+
+        do {
+            System.out.println("\n===== MENU GRAPH DAN MST =====");
+            System.out.println("Jumlah vertex: " + graph.jumlahVertex());
+            System.out.println("Jumlah edge  : " + graph.jumlahEdge());
+            System.out.println("1. Tampilkan Graph");
+            System.out.println("2. Breadth First Search (BFS)");
+            System.out.println("3. Depth First Search (DFS)");
+            System.out.println("4. Minimum Spanning Tree (Kruskal)");
+            System.out.println("0. Kembali");
+            System.out.print("Pilih menu: ");
+
+            pilihan = bacaAngka();
+
+            switch (pilihan) {
+                case 1:
+                    graph.tampilkanGraph();
+                    break;
+
+                case 2:
+                case 3:
+                    Map<String, List<String>> adjacency =
+                            graph.getAdjacencyList();
+
+                    String idAwal = null;
+
+                    for (Map.Entry<String, List<String>> entry :
+                            adjacency.entrySet()) {
+                        if (!entry.getValue().isEmpty()) {
+                            idAwal = entry.getKey();
+                            break;
+                        }
+                    }
+
+                    if (idAwal == null) {
+                        idAwal = adjacency.keySet().iterator().next();
+                    }
+
+                    System.out.println("Vertex tersedia. Contoh: " + idAwal);
+                    System.out.print("Masukkan Case ID awal (kosong untuk default): ");
+                    String inputId = input.nextLine().trim();
+
+                    if (!inputId.isEmpty()) {
+                        idAwal = inputId;
+                    }
+
+                    if (!graph.containsVertex(idAwal)) {
+                        System.out.println("Case ID tidak ditemukan dalam Graph.");
+                        break;
+                    }
+
+                    if (pilihan == 2) {
+                        System.out.println("\n===== HASIL BFS =====");
+                        System.out.println(graph.bfs(idAwal));
+                    } else {
+                        System.out.println("\n===== HASIL DFS =====");
+                        System.out.println(graph.dfs(idAwal));
+                    }
+                    break;
+
+                case 4:
+                    KruskalMST kruskal = new KruskalMST();
+                    KruskalMST.HasilMST hasil = kruskal.cariMST(graph);
+
+                    System.out.println("\n===== HASIL KRUSKAL MST/MSF =====");
+                    kruskal.tampilkanHasil(hasil);
+
+                    audit.catatAktivitas(
+                            "MST",
+                            "Menghitung Kruskal pada " +
+                            graph.jumlahVertex() + " vertex"
+                    );
+                    break;
+
+                case 0:
+                    System.out.println("Kembali ke menu utama.");
+                    break;
+
+                default:
+                    System.out.println("Pilihan tidak tersedia.");
+            }
+
+        } while (pilihan != 0);
+    }
+    // Mengubah daftar Putusan menjadi daftar Case ID
+    private List<String> daftarCaseId(List<Putusan> daftar) {
+        List<String> hasil = new ArrayList<>();
+
+        for (Putusan p : daftar) {
+            hasil.add(p.getCaseId());
+        }
+
+        return hasil;
+    }
+
+    // Menu Binary Tree, BST, dan AVL
+    private void menuTree() {
+        int pilihan;
+
+        do {
+            // Indeks dibangun ulang dari data utama agar selalu terbaru
+            BSTPutusan bst = new BSTPutusan();
+            AVLPutusan avl = new AVLPutusan();
+
+            for (int i = 0; i < dataPutusan.size(); i++) {
+                bst.insert(dataPutusan.get(i));
+                avl.insert(dataPutusan.get(i));
+            }
+
+            System.out.println("\n===== MENU BINARY TREE, BST, DAN AVL =====");
+            System.out.println("Jumlah data: " + dataPutusan.size());
+            System.out.println("1. Traversal Binary Tree");
+            System.out.println("2. Traversal BST");
+            System.out.println("3. Traversal AVL");
+            System.out.println("4. Cari data dengan BST");
+            System.out.println("5. Cari data dengan AVL");
+            System.out.println("6. Statistik tinggi dan keseimbangan");
+            System.out.println("7. Tambah data putusan");
+            System.out.println("8. Hapus data putusan");
+            System.out.println("0. Kembali");
+            System.out.print("Pilih menu: ");
+
+            pilihan = bacaAngka();
+
+            switch (pilihan) {
+                case 1:
+                    if (dataPutusan.isEmpty()) {
+                        System.out.println("Belum ada data.");
+                        break;
+                    }
+
+                    BinaryTree<Putusan> binaryTree = new BinaryTree<>();
+                    binaryTree.setRoot(dataPutusan.get(0));
+
+                    if (dataPutusan.size() > 1) {
+                        binaryTree.setLeft(
+                                binaryTree.getRoot(),
+                                dataPutusan.get(1)
+                        );
+                    }
+
+                    if (dataPutusan.size() > 2) {
+                        binaryTree.setRight(
+                                binaryTree.getRoot(),
+                                dataPutusan.get(2)
+                        );
+                    }
+
+                    System.out.println("\n=== TRAVERSAL BINARY TREE ===");
+                    System.out.println("Preorder  : " +
+                            daftarCaseId(binaryTree.preorder()));
+                    System.out.println("Inorder   : " +
+                            daftarCaseId(binaryTree.inorder()));
+                    System.out.println("Postorder : " +
+                            daftarCaseId(binaryTree.postorder()));
+                    System.out.println("Tinggi    : " + binaryTree.height());
+                    break;
+
+                case 2:
+                    System.out.println("\n=== TRAVERSAL BST ===");
+                    System.out.println("Preorder  : " + daftarCaseId(bst.preorder()));
+                    System.out.println("Inorder   : " + daftarCaseId(bst.inorder()));
+                    System.out.println("Postorder : " + daftarCaseId(bst.postorder()));
+                    System.out.println("LevelOrder: " + daftarCaseId(bst.levelOrder()));
+                    System.out.println("Tinggi BST: " + bst.height());
+                    break;
+
+                case 3:
+                    System.out.println("\n=== TRAVERSAL AVL ===");
+                    System.out.println("Preorder  : " + daftarCaseId(avl.preorder()));
+                    System.out.println("Inorder   : " + daftarCaseId(avl.inorder()));
+                    System.out.println("Postorder : " + daftarCaseId(avl.postorder()));
+                    System.out.println("LevelOrder: " + daftarCaseId(avl.levelOrder()));
+                    System.out.println("Tinggi AVL: " + avl.height());
+                    System.out.println("Balance Factor akar: " +
+                            avl.getBalanceFactor());
+                    System.out.println("Jumlah rotasi: " + avl.getRotationCount());
+                    break;
+
+                case 4:
+                case 5:
+                    System.out.print("Masukkan Case ID yang dicari: ");
+                    String idCari = input.nextLine().trim();
+
+                    Putusan ditemukan;
+                    int perbandingan;
+
+                    if (pilihan == 4) {
+                        ditemukan = bst.search(idCari);
+                        perbandingan = bst.getComparisonCount();
+                        System.out.println("\n=== PENCARIAN BST ===");
+                    } else {
+                        ditemukan = avl.search(idCari);
+                        perbandingan = avl.getComparisonCount();
+                        System.out.println("\n=== PENCARIAN AVL ===");
+                    }
+
+                    if (ditemukan != null) {
+                        System.out.println("Data ditemukan:");
+                        System.out.println(ditemukan);
+                    } else {
+                        System.out.println("Data tidak ditemukan.");
+                    }
+
+                    System.out.println("Jumlah perbandingan: " + perbandingan);
+                    break;
+
+                case 6:
+                    System.out.println("\n=== PERBANDINGAN BST DAN AVL ===");
+                    System.out.println("Jumlah data : " + dataPutusan.size());
+                    System.out.println("Tinggi BST  : " + bst.height());
+                    System.out.println("Tinggi AVL  : " + avl.height());
+                    System.out.println("Rotasi AVL  : " + avl.getRotationCount());
+
+                    if (!dataPutusan.isEmpty()) {
+                        String idUji = dataPutusan.get(
+                                dataPutusan.size() - 1
+                        ).getCaseId();
+
+                        bst.search(idUji);
+                        int bandingBST = bst.getComparisonCount();
+
+                        avl.search(idUji);
+                        int bandingAVL = avl.getComparisonCount();
+
+                        System.out.println("Case ID uji : " + idUji);
+                        System.out.println("Perbandingan BST: " + bandingBST);
+                        System.out.println("Perbandingan AVL: " + bandingAVL);
+                    }
+                    break;
+
+                case 7:
+                    inputPutusan();
+                    break;
+
+                case 8:
+                    hapusPutusan();
+                    break;
+
+                case 0:
+                    System.out.println("Kembali ke menu utama.");
+                    break;
+
+                default:
+                    System.out.println("Pilihan tidak tersedia.");
+            }
+
+        } while (pilihan != 0);
+    }
     // Menu utama
     private void jalankan() {
         int pilihan;
@@ -865,6 +1130,8 @@ public class PutusanManager {
             System.out.println("10. Ekspor data dan laporan");
             System.out.println("11. Pengurutan vonis");
             System.out.println("12. Agregasi statistik");
+            System.out.println("13. Graph, BFS, DFS, dan MST");
+            System.out.println("14. Binary Tree, BST, dan AVL");
             System.out.println("======================================");
             System.out.print("Pilih menu: ");
 
@@ -908,6 +1175,12 @@ public class PutusanManager {
                     break;
                 case 12:
                     tampilkanStatistik();
+                    break;
+                case 13:
+                    menuGraphMST();
+                    break;
+                case 14:
+                    menuTree();
                     break;
                 default:
                     System.out.println("Pilihan tidak tersedia.");
