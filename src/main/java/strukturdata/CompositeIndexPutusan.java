@@ -20,9 +20,6 @@ public class CompositeIndexPutusan {
         this.index = new LinkedHashMap<>();
     }
 
-    /**
-     * Membentuk kunci gabungan yang sudah dinormalisasi.
-     */
     private String buatKunci(String jenisNarkotika, String pengadilan) {
         if (jenisNarkotika == null || pengadilan == null) {
             return null;
@@ -39,8 +36,21 @@ public class CompositeIndexPutusan {
     }
 
     /**
-     * Menambahkan putusan ke index.
+     * Membangun ulang indeks dari struktur data utama.
+     * Disediakan untuk kompatibilitas dengan menu Composite Index.
      */
+    public void bangunIndeks(StrukturDataUtama<Putusan> data) {
+        index.clear();
+
+        if (data == null) {
+            return;
+        }
+
+        for (int i = 0; i < data.size(); i++) {
+            tambah(data.get(i));
+        }
+    }
+
     public boolean tambah(Putusan putusan) {
         if (putusan == null) {
             return false;
@@ -61,7 +71,9 @@ public class CompositeIndexPutusan {
         );
 
         for (Putusan data : daftar) {
-            if (data.getCaseId().equalsIgnoreCase(putusan.getCaseId())) {
+            if (data.getCaseId() != null
+                    && putusan.getCaseId() != null
+                    && data.getCaseId().equalsIgnoreCase(putusan.getCaseId())) {
                 return false;
             }
         }
@@ -70,13 +82,7 @@ public class CompositeIndexPutusan {
         return true;
     }
 
-    /**
-     * Mencari putusan berdasarkan dua atribut.
-     */
-    public List<Putusan> cari(
-            String jenisNarkotika,
-            String pengadilan
-    ) {
+    public List<Putusan> cari(String jenisNarkotika, String pengadilan) {
         String kunci = buatKunci(jenisNarkotika, pengadilan);
 
         if (kunci == null) {
@@ -90,9 +96,6 @@ public class CompositeIndexPutusan {
                 : new ArrayList<>(hasil);
     }
 
-    /**
-     * Menghapus putusan dari index.
-     */
     public boolean hapus(Putusan putusan) {
         if (putusan == null) {
             return false;
@@ -114,7 +117,9 @@ public class CompositeIndexPutusan {
         }
 
         boolean dihapus = daftar.removeIf(data ->
-                data.getCaseId().equalsIgnoreCase(putusan.getCaseId())
+                data.getCaseId() != null
+                        && putusan.getCaseId() != null
+                        && data.getCaseId().equalsIgnoreCase(putusan.getCaseId())
         );
 
         if (daftar.isEmpty()) {
@@ -126,6 +131,10 @@ public class CompositeIndexPutusan {
 
     public int jumlahKunci() {
         return index.size();
+    }
+
+    public int jumlahKombinasi() {
+        return jumlahKunci();
     }
 
     public int jumlahData() {
@@ -142,12 +151,10 @@ public class CompositeIndexPutusan {
         index.clear();
     }
 
-    /**
-     * Memeriksa struktur internal index.
-     */
     public boolean validateInvariant() {
         for (Map.Entry<String, List<Putusan>> entry : index.entrySet()) {
-            if (entry.getKey() == null || entry.getValue() == null
+            if (entry.getKey() == null
+                    || entry.getValue() == null
                     || entry.getValue().isEmpty()) {
                 return false;
             }

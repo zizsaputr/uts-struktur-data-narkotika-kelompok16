@@ -6,16 +6,6 @@
 
 **Repository:** https://github.com/zizsaputr/uts-struktur-data-narkotika-kelompok16
 
-## Struktur Data yang Digunakan
-
-Program ini menggunakan dua struktur data utama dalam pengelolaan data:
-
-Singly Linked List sebagai struktur data utama untuk menyimpan, menampilkan, menambahkan, menghapus, mencari, dan mengelola data putusan pengadilan.
-
-Stack sebagai struktur data sekunder untuk menyimpan riwayat aktivitas dengan prinsip LIFO (Last In, First Out), yaitu data yang terakhir dimasukkan akan menjadi data pertama yang dikeluarkan.
-
-Kedua struktur data tersebut diimplementasikan untuk mendukung pengelolaan data putusan dan pencatatan aktivitas aplikasi.
-
 ## Anggota Kelompok
 
 | No. | Nama Anggota | GitHub |
@@ -23,25 +13,40 @@ Kedua struktur data tersebut diimplementasikan untuk mendukung pengelolaan data 
 | 1 | Faizul Rahmat | [@faizulrahmats788-web](https://github.com/faizulrahmats788-web) |
 | 2 | Abdul Aziz Saputra | [@abdulazizsaputra40](https://github.com/abdulazizsaputra40) |
 
+## Struktur Data dan Algoritma
+
+Proyek menggunakan:
+- Singly Linked List untuk penyimpanan data putusan.
+- Stack untuk riwayat aktivitas audit.
+- Queue untuk pengelolaan antrean dan BFS.
+- Binary Tree untuk demonstrasi struktur pohon.
+- Binary Search Tree (BST) untuk pencarian berdasarkan Case ID.
+- AVL Tree untuk pencarian dengan pohon seimbang.
+- Graph dengan adjacency list untuk merepresentasikan hubungan antarputusan.
+- DFS dan BFS untuk penelusuran graph.
+- Kruskal untuk mencari Minimum Spanning Tree atau Minimum Spanning Forest.
+- Composite Index untuk pencarian berdasarkan kombinasi atribut.
+
 ## Contributions
 
 ### 1. Faizul Rahmat
+
 **GitHub:** `faizulrahmats788-web`
 
-Kontribusi:
+Kontribusi yang tercatat:
 - Mengembangkan fitur tampil dan tambah data putusan.
 - Mengembangkan fitur impor data melalui CSV.
-- Mengimplementasikan struktur data sekunder.
 - Mengimplementasikan struktur data utama.
-- Membuat dan menyiapkan data untuk kebutuhan proyek.
+- Mengimplementasikan struktur data sekunder.
 - Mengumpulkan dataset putusan.
 - Membuat model data.
-- Membuat struktur folder proyek Java.
+- Menyiapkan struktur folder proyek Java.
 
 ### 2. Abdul Aziz Saputra
+
 **GitHub:** `abdulazizsaputra40`
 
-Kontribusi:
+Kontribusi yang tercatat:
 - Mengembangkan fitur audit riwayat aktivitas.
 - Membuat dokumentasi proyek.
 - Melakukan pengujian aplikasi.
@@ -51,51 +56,37 @@ Kontribusi:
 - Mengembangkan fitur agregasi statistik.
 - Mengembangkan fitur pencarian data putusan.
 - Mengembangkan fitur hapus data putusan.
-- Mengimplementasikan basic audit history feature melalui Pull Request.
+- Mengintegrasikan Binary Tree, BST, dan AVL.
+- Mengintegrasikan Graph, BFS, DFS, dan Kruskal MST.
+- Mengimplementasikan Composite Index.
+- Mengintegrasikan fitur UAS ke menu utama aplikasi.
+- Menyusun dokumentasi keputusan desain dan laporan pengujian.
 
 ## Issues
 
 Pekerjaan proyek dibagi menjadi beberapa tugas, antara lain:
-Nama Issue
-Membuat Struktur Folder Proyek Java
-Pengumpulan dataset
-Pembuatan data provenance
-Implementasi struktur data utama
-Implementasi struktur data sekunder
-Fitur impor CSV
-Fitur tampil dan tambah putusan
-Fitur hapus putusan
-Fitur pencarian putusan
-Fitur agregasi statistik
-Fitur pengurutan vonis
-Fitur audit riwayat aktivitas
-Fitur ekspor data
-Fitur filter putusan
-Pengujian aplikasi
-Dokumentasi proyek
-Testing aplikasi dan validasi struktur data
+- Membuat struktur folder proyek Java.
+- Pengumpulan dataset dan pembuatan data provenance.
+- Implementasi Linked List dan Queue.
+- Fitur impor, tampil, tambah, hapus, dan pencarian putusan.
+- Fitur agregasi statistik, sorting, filter, dan ekspor.
+- Implementasi audit riwayat aktivitas.
+- Implementasi Binary Tree, BST, dan AVL.
+- Implementasi Graph, BFS, dan DFS.
+- Implementasi Kruskal MST.
+- Implementasi Composite Index.
+- Pengujian integrasi dan dokumentasi proyek.
 
 ## Pull Requests
 
-Setiap perubahan fitur dan dokumentasi dikerjakan melalui repository GitHub menggunakan branch dan Pull Request agar perubahan dapat ditinjau dan digabungkan ke branch utama (`main`).
+Pengembangan dilakukan menggunakan branch dan Pull Request agar perubahan dapat ditinjau sebelum digabungkan ke branch utama (`main`).
 
-Salah satu Pull Request yang dikerjakan:
-- **PR #19 – Implement basic audit history feature**
-- Repository: `uts-struktur-data-narkotika-kelompok16`
+Riwayat Pull Request dan commit dapat dilihat pada repository GitHub.
 
 ## Reviews
 
-Proses peninjauan dilakukan melalui GitHub untuk memastikan perubahan kode dapat digabungkan dengan branch utama dan tidak mengganggu bagian program lainnya.
-
-## Main Commits
-
-Setiap anggota melakukan commit sesuai dengan tugas masing-masing, seperti:
-- Implementasi fitur aplikasi.
-- Implementasi struktur data.
-- Pengujian aplikasi.
-- Dokumentasi proyek.
-- Perbaikan dan integrasi kode program.
+Peninjauan perubahan dilakukan melalui GitHub untuk menjaga kualitas kode dan memastikan integrasi fitur tidak mengganggu bagian program lainnya.
 
 ## Collaboration
 
-Seluruh anggota bekerja sama dalam mengembangkan Sistem Pengelolaan Putusan Pengadilan Narkotika. Pembagian tugas dilakukan berdasarkan fitur dan kebutuhan proyek. Setiap anggota bertanggung jawab terhadap bagian yang dikerjakan, kemudian perubahan kode dan dokumentasi diintegrasikan ke repository utama melalui Git dan GitHub.
+Anggota kelompok bekerja sama dalam mengembangkan Sistem Pengelolaan Putusan Pengadilan Narkotika. Pembagian tugas dilakukan berdasarkan fitur dan kebutuhan proyek. Setiap anggota bertanggung jawab terhadap pekerjaan yang dikerjakan dan mengintegrasikan perubahan melalui Git dan GitHub.
