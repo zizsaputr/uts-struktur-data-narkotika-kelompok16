@@ -86,6 +86,7 @@ Pengujian penghapusan juga menunjukkan data berhasil dihapus dari BST dan AVL, s
 
 Pengujian dilakukan menggunakan kelas:
 - `GraphIntegrationTest`
+- `GraphOperationTest`
 - `GraphExperimentTest`
 
 Graph dibangun menggunakan adjacency list dan memiliki bobot pada setiap edge. BFS menggunakan Queue, sedangkan DFS menggunakan rekursi.
@@ -133,7 +134,33 @@ Hasil pengujian:
 
 Pengujian ini menunjukkan bahwa BFS dan DFS dapat menangani graph yang memiliki beberapa komponen terpisah serta vertex terisolasi.
 
-### 4.3 Hasil Pengujian Kruskal MST/MSF
+### 4.3 Pengujian Operasi Graph
+
+Pengujian operasi dasar Graph dilakukan menggunakan kelas `GraphOperationTest`.
+
+Hasil pengujian:
+
+| No. | Operasi | Hasil |
+|---|---|---|
+| 1 | Menambahkan 4 vertex | Berhasil |
+| 2 | Menambahkan 3 edge | Berhasil |
+| 3 | Mencari vertex A | Ditemukan |
+| 4 | Mencari vertex Z yang tidak tersedia | Tidak ditemukan |
+| 5 | Menghapus edge A-B | Berhasil |
+| 6 | Menghapus vertex C | Berhasil |
+
+Hasil setelah operasi penghapusan:
+- Jumlah vertex awal: 4.
+- Jumlah edge awal: 3.
+- Setelah edge A-B dihapus, jumlah edge menjadi 2.
+- Setelah vertex C dihapus, jumlah vertex menjadi 3.
+- Jumlah edge setelah vertex C dihapus menjadi 1.
+- Vertex C tidak lagi ditemukan.
+- Edge yang terhubung dengan vertex C ikut terhapus.
+
+Graph akhir berisi vertex A, B, dan D, dengan hubungan antara B dan D. Hasil tersebut menunjukkan bahwa operasi penambahan, pencarian, dan penghapusan pada Graph berjalan sesuai hasil pengujian.
+
+### 4.4 Hasil Pengujian Kruskal MST/MSF
 
 Hasil pengujian Kruskal pada dataset 50 data:
 - Jumlah vertex: 50
@@ -150,7 +177,7 @@ Jumlah edge terpilih sesuai dengan rumus:
 
 Kruskal mengurutkan edge berdasarkan bobot terkecil, kemudian memilih edge yang tidak membentuk siklus. Edge yang membentuk siklus tidak dipilih.
 
-### 4.4 Eksperimen Graph
+### 4.5 Eksperimen Graph
 
 Pengujian dilakukan menggunakan beberapa ukuran dataset.
 
@@ -193,6 +220,7 @@ Kelas pengujian yang digunakan dalam proyek meliputi:
 - `AVLPutusanTest`
 - `TreeIntegrationTest`
 - `GraphIntegrationTest`
+- `GraphOperationTest`
 - `GraphExperimentTest`
 
 ## 7. Analisis Kompleksitas Algoritma
@@ -219,19 +247,22 @@ Kelas pengujian yang digunakan dalam proyek meliputi:
 ### 7.4 Kruskal
 
 - Pengurutan edge: O(E log E).
-- Operasi Disjoint Set Union: mendekati O(1) secara amortisasi.
+- Operasi Disjoint Set Union: O(α(V)) secara amortisasi per operasi.
 - Kompleksitas keseluruhan: O(E log E).
 
 Keterangan:
 - V adalah jumlah vertex.
 - E adalah jumlah edge.
 - n adalah jumlah data.
+- α(V) adalah fungsi invers Ackermann yang tumbuh sangat lambat.
 
 ## 8. Kesimpulan
 
 Berdasarkan pengujian yang telah dilaksanakan, implementasi struktur data dan algoritma pada aplikasi telah menunjukkan hasil sesuai dengan skenario pengujian.
 
-Linked List dan Queue digunakan untuk pengelolaan data dan antrean. Binary Tree, BST, dan AVL digunakan untuk penerapan struktur pohon dan pencarian. Graph digunakan untuk merepresentasikan hubungan antarputusan serta melakukan penelusuran BFS dan DFS. Algoritma Kruskal digunakan untuk membentuk Minimum Spanning Forest pada graph yang tidak terhubung. Composite Index digunakan untuk pencarian berdasarkan kombinasi dua atribut.
+Linked List dan Queue digunakan untuk pengelolaan data dan antrean. Binary Tree, BST, dan AVL digunakan untuk penerapan struktur pohon dan pencarian. Graph digunakan untuk merepresentasikan hubungan antarputusan serta melakukan penelusuran BFS dan DFS. Graph juga telah diuji melalui operasi penambahan vertex, penambahan edge, pencarian vertex, penghapusan edge, dan penghapusan vertex.
+
+Algoritma Kruskal digunakan untuk membentuk Minimum Spanning Forest pada graph yang tidak terhubung. Composite Index digunakan untuk pencarian berdasarkan kombinasi dua atribut.
 
 Pengujian dilakukan terhadap dataset 50 data putusan serta beberapa ukuran data untuk membandingkan kinerja struktur data.
 
