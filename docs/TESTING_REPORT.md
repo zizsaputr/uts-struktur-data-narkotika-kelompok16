@@ -267,3 +267,18 @@ Algoritma Kruskal digunakan untuk membentuk Minimum Spanning Forest pada graph y
 Pengujian dilakukan terhadap dataset 50 data putusan serta beberapa ukuran data untuk membandingkan kinerja struktur data.
 
 **Status: Pengujian fitur yang tercantum telah dilaksanakan sesuai hasil yang dicatat dalam laporan ini.**
+## Pengujian Struktur Data Utama (Singly Linked List)
+
+Pengujian dilakukan terhadap implementasi `StrukturDataUtama` untuk memastikan operasi dasar Linked List berjalan dengan benar.
+
+Hasil pengujian:
+- Kondisi awal Linked List kosong berhasil.
+- Penambahan tiga data berhasil.
+- Pengambilan data berdasarkan indeks berhasil.
+- Pencarian data berhasil, termasuk ketika data tidak ditemukan.
+- Penghapusan data pertama, tengah, dan terakhir berhasil.
+- Penghapusan seluruh data menggunakan `clear()` berhasil.
+- Validasi konsistensi struktur menggunakan `validateInvariant()` menghasilkan `true` pada seluruh tahapan.
+
+Kesimpulan: seluruh skenario pengujian Linked List utama berhasil dijalankan.
+
