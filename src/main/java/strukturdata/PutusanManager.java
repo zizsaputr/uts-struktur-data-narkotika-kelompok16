@@ -21,12 +21,14 @@ import java.util.LinkedHashMap;
 public class PutusanManager {
 
     private StrukturDataUtama<Putusan> dataPutusan;
+    private CompositeIndexPutusan compositeIndex;
     private AuditService audit;
     private Scanner input;
 
     public PutusanManager(Scanner input) {
         this.input = input;
         this.dataPutusan = new StrukturDataUtama<>();
+        this.compositeIndex = new CompositeIndexPutusan();
         this.audit = new AuditService();
 
         muatDataAwal();
@@ -39,6 +41,10 @@ public class PutusanManager {
 
             CSVImporter.ImportResult hasil =
                     importer.importCSV("data/putusan-50.csv", dataPutusan);
+            // Membangun Composite Index dari seluruh data awal
+            for (int i = 0; i < dataPutusan.size(); i++) {
+                compositeIndex.tambah(dataPutusan.get(i));
+            }
 
             System.out.println("\n===== IMPOR DATA AWAL =====");
             System.out.println("Data berhasil: " + hasil.getBerhasil());
@@ -81,6 +87,7 @@ public class PutusanManager {
         }
 
         dataPutusan.add(putusan);
+        compositeIndex.tambah(putusan);
 
         System.out.println("Data putusan berhasil ditambahkan.");
 
@@ -206,6 +213,7 @@ public class PutusanManager {
         }
 
         Putusan dihapus = dataPutusan.remove(indeks);
+        compositeIndex.hapus(dihapus);
 
         System.out.println("Data berhasil dihapus:");
         System.out.println(dihapus);
@@ -945,6 +953,47 @@ public class PutusanManager {
 
         } while (pilihan != 0);
     }
+
+
+    // Pencarian menggunakan Composite Index
+    private void cariDenganCompositeIndex() {
+        System.out.println("\n===== PENCARIAN COMPOSITE INDEX =====");
+
+        System.out.print("Masukkan jenis narkotika: ");
+        String jenis = input.nextLine().trim();
+
+        System.out.print("Masukkan nama pengadilan: ");
+        String pengadilan = input.nextLine().trim();
+
+        if (jenis.isEmpty() || pengadilan.isEmpty()) {
+            System.out.println("Input tidak boleh kosong.");
+            return;
+        }
+
+        List<Putusan> hasil = compositeIndex.cari(jenis, pengadilan);
+
+        if (hasil.isEmpty()) {
+            System.out.println("Tidak ditemukan putusan dengan kombinasi tersebut.");
+        } else {
+            System.out.println("\nHasil pencarian:");
+
+            for (int i = 0; i < hasil.size(); i++) {
+                System.out.println("\nData ke-" + (i + 1));
+                System.out.println(hasil.get(i));
+            }
+        }
+
+        System.out.println("\nJumlah hasil: " + hasil.size());
+
+        audit.catatAktivitas(
+                "CARI COMPOSITE INDEX",
+                "Jenis narkotika: " + jenis
+                        + ", Pengadilan: " + pengadilan
+                        + ", Hasil: " + hasil.size()
+        );
+    }
+
+
     // Mengubah daftar Putusan menjadi daftar Case ID
     private List<String> daftarCaseId(List<Putusan> daftar) {
         List<String> hasil = new ArrayList<>();
@@ -1209,7 +1258,7 @@ public class PutusanManager {
                     menuTree();
                     break;
                 case 15:
-                    menuCompositeIndex();
+                    cariDenganCompositeIndex();
                     break;
                 default:
                     System.out.println("Pilihan tidak tersedia.");
