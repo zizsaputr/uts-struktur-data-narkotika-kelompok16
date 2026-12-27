@@ -1,104 +1,106 @@
-\# Trace Algoritma Graph, BFS, DFS, dan Kruskal MST
+\# Trace Pengujian Graph, BFS, DFS, dan Kruskal
 
 
 
-\## 1. Tujuan Pengujian
+\## 1. Pengujian Graph Dataset
 
 
 
-Pengujian ini dilakukan untuk memperlihatkan proses penelusuran Graph menggunakan algoritma Breadth First Search (BFS), Depth First Search (DFS), serta pencarian Minimum Spanning Forest menggunakan algoritma Kruskal.
+Data diimpor dari `putusan-50.csv`.
 
 
 
-\## 2. Struktur Graph
+\- Jumlah data berhasil: 50
 
-
-
-Graph dibangun dari data putusan perkara narkotika. Setiap putusan direpresentasikan sebagai vertex. Hubungan antarputusan direpresentasikan sebagai edge dengan bobot berupa selisih berat barang bukti dalam satuan gram.
-
-
-
-Graph menggunakan adjacency list dan bersifat tidak berarah. Data dengan berat barang bukti yang tidak tersedia tidak digunakan untuk membentuk hubungan berbobot.
-
-
-
-\## 3. Trace Breadth First Search (BFS)
-
-
-
-BFS melakukan penelusuran secara melebar. Algoritma ini menggunakan Queue untuk menyimpan vertex yang akan dikunjungi.
-
-
-
-Hasil pengujian dari vertex awal K-002:
-
-
-
-`\[K-002, K-003, K-021, K-013, K-011, K-012]`
-
-
-
-Proses umum:
-
-1\. Memasukkan vertex awal K-002 ke Queue.
-
-2\. Mengunjungi K-002 dan menandainya sebagai visited.
-
-3\. Memasukkan tetangga yang belum dikunjungi ke Queue.
-
-4\. Mengambil vertex berikutnya dari Queue.
-
-5\. Mengulangi proses sampai Queue kosong.
-
-
-
-\## 4. Trace Depth First Search (DFS)
-
-
-
-DFS melakukan penelusuran sedalam mungkin sebelum kembali ke vertex sebelumnya. Implementasi menggunakan rekursi.
-
-
-
-Hasil pengujian dari vertex awal K-002:
-
-
-
-`\[K-002, K-003, K-021, K-013, K-011, K-012]`
-
-
-
-Proses umum:
-
-1\. Mengunjungi vertex awal K-002.
-
-2\. Menandai vertex sebagai visited.
-
-3\. Mengunjungi tetangga pertama yang belum dikunjungi.
-
-4\. Melanjutkan penelusuran secara rekursif.
-
-5\. Kembali ke vertex sebelumnya jika tidak ada tetangga yang belum dikunjungi.
-
-
-
-Urutan BFS dan DFS dapat sama atau berbeda bergantung pada bentuk Graph dan urutan tetangga.
-
-
-
-\## 5. Trace Kruskal Minimum Spanning Forest
-
-
-
-Kruskal memilih edge berdasarkan bobot dari yang terkecil. Edge diterima jika menghubungkan dua komponen yang berbeda dan tidak membentuk siklus.
-
-
-
-Hasil pengujian dataset 50 putusan:
+\- Jumlah data gagal: 0
 
 \- Jumlah vertex: 50
 
 \- Jumlah edge: 48
+
+
+
+\## 2. Trace BFS dan DFS Dataset
+
+
+
+Pengujian dilakukan menggunakan dua vertex awal yang berbeda.
+
+
+
+\*\*Penelusuran dari K-002\*\*
+
+
+
+\- BFS: K-002, K-003, K-021, K-013, K-011, K-012
+
+\- DFS: K-002, K-003, K-021, K-013, K-011, K-012
+
+\- Tidak terdapat vertex duplikat.
+
+
+
+\*\*Penelusuran dari K-003\*\*
+
+
+
+\- BFS: K-003, K-002, K-021, K-013, K-011, K-012
+
+\- DFS: K-003, K-002, K-021, K-013, K-011, K-012
+
+\- Tidak terdapat vertex duplikat.
+
+
+
+BFS menggunakan Queue untuk menelusuri vertex berdasarkan tingkat kedekatan. DFS menggunakan rekursi untuk menelusuri vertex sedalam mungkin sebelum kembali ke vertex sebelumnya.
+
+
+
+\## 3. Pengujian Graph Kecil
+
+
+
+Pengujian tambahan menggunakan tujuh vertex dan empat edge.
+
+
+
+\- Komponen pertama: A, B, C, D.
+
+\- Komponen kedua: E, F.
+
+\- Vertex terisolasi: G.
+
+
+
+Hasil pengujian:
+
+
+
+| Titik awal | BFS | DFS |
+
+|---|---|---|
+
+| A | A, B, C, D | A, B, D, C |
+
+| E | E, F | E, F |
+
+| G | G | G |
+
+
+
+Hasil menunjukkan bahwa BFS dan DFS dapat menangani graph yang memiliki beberapa komponen terpisah serta vertex terisolasi.
+
+
+
+\## 4. Trace Kruskal MST/MSF
+
+
+
+Pengujian menggunakan graph dataset dengan 50 vertex dan 48 edge.
+
+
+
+Hasil:
 
 \- Edge terpilih: 32
 
@@ -106,31 +108,29 @@ Hasil pengujian dataset 50 putusan:
 
 \- Total bobot: 300,6177 gram
 
-
-
-Karena Graph tidak terhubung sepenuhnya, hasilnya berupa Minimum Spanning Forest (MSF), bukan satu Minimum Spanning Tree (MST).
-
-
-
-Jumlah edge yang terpilih sesuai rumus:
+\- Hasil: Minimum Spanning Forest (MSF)
 
 
 
-`Jumlah edge terpilih = V - jumlah komponen`
+Pemeriksaan jumlah edge:
 
 
 
-`32 = 50 - 18`
+32 = 50 - 18
 
 
 
-\## 6. Kesimpulan
+Hasil tersebut sesuai dengan rumus jumlah edge pada Minimum Spanning Forest, yaitu V - jumlah komponen.
 
 
 
-BFS berhasil melakukan penelusuran menggunakan Queue, sedangkan DFS menggunakan rekursi. Algoritma Kruskal berhasil membentuk Minimum Spanning Forest dengan memilih edge berbobot minimum tanpa membentuk siklus pada setiap komponen.
+Algoritma Kruskal mengurutkan edge berdasarkan bobot terkecil, kemudian memilih edge yang tidak membentuk siklus. Edge yang membentuk siklus ditolak.
 
 
 
-Hasil pengujian menunjukkan bahwa Graph memiliki 18 komponen terhubung sehingga tidak dapat membentuk satu MST yang mencakup seluruh vertex.
+\## 5. Kesimpulan
+
+
+
+Pengujian menunjukkan bahwa implementasi Graph, BFS, DFS, dan Kruskal berjalan sesuai skenario yang diuji. Graph dapat menangani beberapa komponen terpisah dan vertex terisolasi. Kruskal menghasilkan Minimum Spanning Forest karena graph dataset tidak terhubung seluruhnya.
 

@@ -90,24 +90,69 @@ Pengujian dilakukan menggunakan kelas:
 
 Graph dibangun menggunakan adjacency list dan memiliki bobot pada setiap edge. BFS menggunakan Queue, sedangkan DFS menggunakan rekursi.
 
-### 4.1 Hasil Pengujian Graph
+### 4.1 Hasil Pengujian Graph Dataset
 
-Hasil pengujian terhadap 50 data:
+Hasil pengujian terhadap dataset 50 data:
+- Data berhasil diimpor: 50
+- Data gagal: 0
 - Jumlah vertex: 50
 - Jumlah edge: 48
-- BFS dari K-002: K-002, K-003, K-021, K-013, K-011, K-012
-- DFS dari K-002: K-002, K-003, K-021, K-013, K-011, K-012
 
-### 4.2 Hasil Pengujian Kruskal
+Pengujian BFS dan DFS dilakukan dari dua titik awal.
+
+**Penelusuran dari K-002:**
+- BFS: K-002, K-003, K-021, K-013, K-011, K-012.
+- DFS: K-002, K-003, K-021, K-013, K-011, K-012.
+- BFS tanpa duplikasi: true.
+- DFS tanpa duplikasi: true.
+
+**Penelusuran dari K-003:**
+- BFS: K-003, K-002, K-021, K-013, K-011, K-012.
+- DFS: K-003, K-002, K-021, K-013, K-011, K-012.
+- BFS tanpa duplikasi: true.
+- DFS tanpa duplikasi: true.
+
+Hasil tersebut menunjukkan bahwa BFS dan DFS berhasil menelusuri vertex tanpa menghasilkan duplikasi.
+
+### 4.2 Pengujian Graph Kecil
+
+Pengujian tambahan dilakukan menggunakan graph kecil dengan 7 vertex dan 4 edge.
+
+Pembagian komponennya:
+- Komponen pertama: A, B, C, D.
+- Komponen kedua: E, F.
+- Vertex terisolasi: G.
 
 Hasil pengujian:
+
+| Titik Awal | Hasil BFS | Hasil DFS |
+|---|---|---|
+| A | A, B, C, D | A, B, D, C |
+| E | E, F | E, F |
+| G | G | G |
+
+Pengujian ini menunjukkan bahwa BFS dan DFS dapat menangani graph yang memiliki beberapa komponen terpisah serta vertex terisolasi.
+
+### 4.3 Hasil Pengujian Kruskal MST/MSF
+
+Hasil pengujian Kruskal pada dataset 50 data:
+- Jumlah vertex: 50
+- Jumlah edge awal: 48
 - Edge yang dipilih: 32
 - Jumlah komponen: 18
 - Total bobot: 300.6177 gram
 
 Karena graph tidak terhubung, hasil algoritma Kruskal berupa Minimum Spanning Forest (MSF), bukan satu Minimum Spanning Tree yang menghubungkan seluruh vertex.
 
-### 4.3 Eksperimen Graph
+Jumlah edge terpilih sesuai dengan rumus:
+
+**V - C = 50 - 18 = 32 edge**
+
+Kruskal mengurutkan edge berdasarkan bobot terkecil, kemudian memilih edge yang tidak membentuk siklus. Edge yang membentuk siklus tidak dipilih.
+
+### 4.4 Eksperimen Graph
+
+Pengujian dilakukan menggunakan beberapa ukuran dataset.
 
 | Jumlah Data | Vertex | Edge | Komponen | Edge Terpilih | Total Bobot |
 |---:|---:|---:|---:|---:|---:|
@@ -150,32 +195,40 @@ Kelas pengujian yang digunakan dalam proyek meliputi:
 - `GraphIntegrationTest`
 - `GraphExperimentTest`
 
-## 7. Kesimpulan
 ## 7. Analisis Kompleksitas Algoritma
 
 ### 7.1 Binary Search Tree (BST)
+
 - Pencarian: rata-rata O(log n), kondisi terburuk O(n).
 - Penyisipan: rata-rata O(log n), kondisi terburuk O(n).
 - Penghapusan: rata-rata O(log n), kondisi terburuk O(n).
 
 ### 7.2 AVL Tree
+
 - Pencarian: O(log n).
 - Penyisipan: O(log n).
 - Penghapusan: O(log n).
 - Rotasi untuk menjaga keseimbangan membutuhkan O(1) pada setiap operasi rotasi.
 
 ### 7.3 Graph
+
 - BFS: O(V + E).
 - DFS: O(V + E).
 - Penyimpanan adjacency list: O(V + E).
 
 ### 7.4 Kruskal
+
 - Pengurutan edge: O(E log E).
 - Operasi Disjoint Set Union: mendekati O(1) secara amortisasi.
 - Kompleksitas keseluruhan: O(E log E).
 
 Keterangan:
-V adalah jumlah vertex, E adalah jumlah edge, dan n adalah jumlah data.
+- V adalah jumlah vertex.
+- E adalah jumlah edge.
+- n adalah jumlah data.
+
+## 8. Kesimpulan
+
 Berdasarkan pengujian yang telah dilaksanakan, implementasi struktur data dan algoritma pada aplikasi telah menunjukkan hasil sesuai dengan skenario pengujian.
 
 Linked List dan Queue digunakan untuk pengelolaan data dan antrean. Binary Tree, BST, dan AVL digunakan untuk penerapan struktur pohon dan pencarian. Graph digunakan untuk merepresentasikan hubungan antarputusan serta melakukan penelusuran BFS dan DFS. Algoritma Kruskal digunakan untuk membentuk Minimum Spanning Forest pada graph yang tidak terhubung. Composite Index digunakan untuk pencarian berdasarkan kombinasi dua atribut.
