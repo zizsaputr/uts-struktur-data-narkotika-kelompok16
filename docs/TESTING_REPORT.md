@@ -151,7 +151,31 @@ Kelas pengujian yang digunakan dalam proyek meliputi:
 - `GraphExperimentTest`
 
 ## 7. Kesimpulan
+## 7. Analisis Kompleksitas Algoritma
 
+### 7.1 Binary Search Tree (BST)
+- Pencarian: rata-rata O(log n), kondisi terburuk O(n).
+- Penyisipan: rata-rata O(log n), kondisi terburuk O(n).
+- Penghapusan: rata-rata O(log n), kondisi terburuk O(n).
+
+### 7.2 AVL Tree
+- Pencarian: O(log n).
+- Penyisipan: O(log n).
+- Penghapusan: O(log n).
+- Rotasi untuk menjaga keseimbangan membutuhkan O(1) pada setiap operasi rotasi.
+
+### 7.3 Graph
+- BFS: O(V + E).
+- DFS: O(V + E).
+- Penyimpanan adjacency list: O(V + E).
+
+### 7.4 Kruskal
+- Pengurutan edge: O(E log E).
+- Operasi Disjoint Set Union: mendekati O(1) secara amortisasi.
+- Kompleksitas keseluruhan: O(E log E).
+
+Keterangan:
+V adalah jumlah vertex, E adalah jumlah edge, dan n adalah jumlah data.
 Berdasarkan pengujian yang telah dilaksanakan, implementasi struktur data dan algoritma pada aplikasi telah menunjukkan hasil sesuai dengan skenario pengujian.
 
 Linked List dan Queue digunakan untuk pengelolaan data dan antrean. Binary Tree, BST, dan AVL digunakan untuk penerapan struktur pohon dan pencarian. Graph digunakan untuk merepresentasikan hubungan antarputusan serta melakukan penelusuran BFS dan DFS. Algoritma Kruskal digunakan untuk membentuk Minimum Spanning Forest pada graph yang tidak terhubung. Composite Index digunakan untuk pencarian berdasarkan kombinasi dua atribut.
