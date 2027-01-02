@@ -196,3 +196,59 @@ Sebanyak 17 pemeriksaan otomatis berhasil dijalankan pada GraphOperationTest.
 Pemeriksaan mencakup penambahan vertex, pencarian vertex, siklus, BFS, DFS, penolakan input tidak valid, penghapusan edge, penghapusan vertex, serta pemeriksaan edge menggantung.
 
 Seluruh pemeriksaan menghasilkan status LULUS.
+
+## 7. Trace Langkah demi Langkah BFS dan DFS
+
+Pengujian menggunakan graph kecil dengan 7 vertex dan 4 edge:
+
+- Komponen pertama: A-B-C-D
+- Komponen kedua: E-F
+- Vertex G: terisolasi
+
+Urutan tetangga mengikuti urutan penambahan edge pada pengujian.
+
+### 7.1 Trace BFS dari A
+
+BFS menggunakan Queue (FIFO), yaitu vertex yang masuk lebih dahulu akan diproses lebih dahulu.
+
+| Langkah | Vertex diproses | Queue setelah proses | Visited |
+|---|---|---|---|
+| 1 | A | B, C | A, B, C |
+| 2 | B | C, D | A, B, C, D |
+| 3 | C | D | A, B, C, D |
+| 4 | D | Kosong | A, B, C, D |
+
+Hasil BFS: A, B, C, D.
+
+### 7.2 Trace DFS dari A
+
+DFS menggunakan Stack (LIFO) melalui pemanggilan rekursif. Penelusuran mengikuti tetangga yang ditemukan lebih dahulu sampai tidak ada tetangga yang belum dikunjungi, kemudian melakukan backtracking.
+
+| Langkah | Proses | Jalur pemanggilan | Visited |
+|---|---|---|---|
+| 1 | Mengunjungi A | A | A |
+| 2 | Mengunjungi B | A ? B | A, B |
+| 3 | Mengunjungi D | A ? B ? D | A, B, D |
+| 4 | Tidak ada tetangga baru dari D, kembali ke B | A ? B | A, B, D |
+| 5 | Tidak ada tetangga baru dari B, kembali ke A | A | A, B, D |
+| 6 | Mengunjungi C | A ? C | A, B, D, C |
+| 7 | Penelusuran selesai | Kembali dari A | A, B, D, C |
+
+Hasil DFS: A, B, D, C.
+
+### 7.3 Pengujian Komponen Terpisah
+
+| Titik awal | Hasil BFS | Hasil DFS | Keterangan |
+|---|---|---|---|
+| E | E, F | E, F | Komponen kedua |
+| G | G | G | Vertex terisolasi |
+
+BFS dan DFS hanya mengunjungi vertex yang terhubung dengan titik awal. Vertex pada komponen lain tidak ikut dikunjungi.
+
+### 7.4 Kesimpulan Trace
+
+1. BFS menggunakan Queue dan mengunjungi vertex berdasarkan urutan antrean.
+2. DFS menggunakan pemanggilan rekursif dan melakukan penelusuran sedalam mungkin sebelum backtracking.
+3. Penggunaan visited mencegah vertex dikunjungi berulang kali.
+4. Graph dapat memiliki beberapa komponen yang tidak saling terhubung.
+5. Vertex terisolasi tetap dapat dikunjungi jika dijadikan titik awal.

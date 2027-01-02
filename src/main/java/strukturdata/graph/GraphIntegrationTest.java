@@ -1,8 +1,10 @@
+
 package strukturdata.graph;
 
 import model.Putusan;
 import strukturdata.CSVImporter;
 import strukturdata.StrukturDataUtama;
+import java.util.*;
 
 public class GraphIntegrationTest {
 
@@ -20,37 +22,78 @@ public class GraphIntegrationTest {
             System.out.println("Gagal    : " + hasil.getGagal());
 
             GraphPutusan graph = new GraphPutusan();
-
-            // Maksimal dua tetangga terdekat setiap vertex.
             graph.buildFromData(data, 2);
 
-            System.out.println("\n=== INFORMASI GRAPH ===");
+            System.out.println("\n=== INFORMASI GRAPH DATASET ===");
             System.out.println("Jumlah vertex : " + graph.jumlahVertex());
             System.out.println("Jumlah edge   : " + graph.jumlahEdge());
 
-            System.out.println("\n=== REPRESENTASI GRAPH ===");
-            graph.tampilkanGraph();
+            // Pengujian dari dua titik awal berbeda.
+            List<String> titikAwal = new ArrayList<>();
 
-            if (graph.jumlahVertex() > 0) {
-                String idAwal = null;
-
-                for (String id : graph.getAdjacencyList().keySet()) {
-                    if (!graph.getAdjacencyList().get(id).isEmpty()) {
-                        idAwal = id;
-                        break;
-                    }
+            for (String id : graph.getAdjacencyList().keySet()) {
+                if (!graph.getAdjacencyList().get(id).isEmpty()) {
+                    titikAwal.add(id);
                 }
 
-                System.out.println("\n=== BREADTH FIRST SEARCH ===");
-                System.out.println("Mulai dari " + idAwal);
-                System.out.println("Hasil BFS: " + graph.bfs(idAwal));
-
-                System.out.println("\n=== DEPTH FIRST SEARCH ===");
-                System.out.println("Mulai dari " + idAwal);
-                System.out.println("Hasil DFS: " + graph.dfs(idAwal));
+                if (titikAwal.size() == 2) break;
             }
 
-            System.out.println("\n=== MINIMUM SPANNING FOREST ===");
+            for (String id : titikAwal) {
+                System.out.println("\n=== PENELUSURAN DARI " + id + " ===");
+
+                List<String> bfs = graph.bfs(id);
+                List<String> dfs = graph.dfs(id);
+
+                System.out.println("BFS: " + bfs);
+                System.out.println("DFS: " + dfs);
+
+                System.out.println("BFS tanpa duplikasi: "
+                        + (bfs.size() == new HashSet<>(bfs).size()));
+
+                System.out.println("DFS tanpa duplikasi: "
+                        + (dfs.size() == new HashSet<>(dfs).size()));
+            }
+
+            // Pengujian Graph kecil dengan 7 vertex.
+            System.out.println("\n=== PENGUJIAN GRAPH KECIL ===");
+
+            GraphPutusan kecil = new GraphPutusan();
+
+            kecil.addVertex("A");
+            kecil.addVertex("B");
+            kecil.addVertex("C");
+            kecil.addVertex("D");
+            kecil.addVertex("E");
+            kecil.addVertex("F");
+            kecil.addVertex("G");
+
+            // Komponen pertama: A-B-C-D.
+            kecil.addEdge("A", "B", 2);
+            kecil.addEdge("A", "C", 3);
+            kecil.addEdge("B", "D", 1);
+
+            // Komponen kedua: E-F.
+            kecil.addEdge("E", "F", 4);
+
+            // G merupakan vertex terisolasi.
+
+            System.out.println("Jumlah vertex: " + kecil.jumlahVertex());
+            System.out.println("Jumlah edge  : " + kecil.jumlahEdge());
+
+            System.out.println("\nBFS dari A: " + kecil.bfs("A"));
+            System.out.println("DFS dari A: " + kecil.dfs("A"));
+
+            System.out.println("\nBFS dari E: " + kecil.bfs("E"));
+            System.out.println("DFS dari E: " + kecil.dfs("E"));
+
+            System.out.println("\nBFS dari G (terisolasi): "
+                    + kecil.bfs("G"));
+            System.out.println("DFS dari G (terisolasi): "
+                    + kecil.dfs("G"));
+
+            System.out.println("\n=== PENGUJIAN KRUSKAL MST/MSF ===");
+
             KruskalMST kruskal = new KruskalMST();
             KruskalMST.HasilMST hasilMST = kruskal.cariMST(graph);
             kruskal.tampilkanHasil(hasilMST);
