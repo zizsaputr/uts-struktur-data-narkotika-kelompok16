@@ -252,3 +252,46 @@ BFS dan DFS hanya mengunjungi vertex yang terhubung dengan titik awal. Vertex pa
 3. Penggunaan visited mencegah vertex dikunjungi berulang kali.
 4. Graph dapat memiliki beberapa komponen yang tidak saling terhubung.
 5. Vertex terisolasi tetap dapat dikunjungi jika dijadikan titik awal.
+
+## 8. Aturan Pembentukan Edge dan Penanganan Atribut Kosong
+
+### 8.1 Aturan Pembentukan Edge
+
+Graph dibentuk dari data putusan dengan aturan berikut:
+
+1. Setiap putusan dengan Case ID valid menjadi vertex.
+2. Dua putusan hanya dapat dihubungkan jika memiliki jenis narkotika yang sama.
+3. Berat barang bukti kedua putusan harus berupa angka yang valid dan finite.
+4. Setiap putusan memilih maksimal k kandidat tetangga dengan selisih berat terkecil.
+5. Bobot edge dihitung menggunakan selisih absolut berat barang bukti:
+
+   Bobot = |berat putusan asal - berat putusan tujuan|
+
+6. Edge bersifat tidak berarah (undirected), sehingga hubungan disimpan pada kedua vertex.
+7. Edge duplikat dan hubungan vertex dengan dirinya sendiri ditolak.
+
+### 8.2 Penanganan Atribut Kosong pada CSV
+
+Penanganan nilai kosong oleh CSVImporter:
+
+| Atribut | Penanganan jika kosong |
+|---|---|
+| caseId | Baris ditolak |
+| nomorPerkara | Baris ditolak |
+| pengadilan | Baris ditolak |
+| terdakwaKode | Baris ditolak |
+| jenisNarkotika | Baris ditolak |
+| tanggalPutusan | Diisi null |
+| beratBarangBuktiGram | Diisi Double.NaN |
+| tuntutanBulan | Diisi 0 |
+| vonisBulan | Diisi 0 |
+| dendaRupiah | Diisi 0 |
+| Kolom teks opsional lainnya | Dipertahankan sebagai string kosong |
+
+Nilai berat Double.NaN tidak digunakan untuk menghitung bobot edge. Putusan tersebut tetap dapat menjadi vertex, tetapi dilewati saat pencarian kandidat tetangga.
+
+Jenis narkotika yang kosong ditolak saat import karena merupakan atribut wajib. Nilai angka yang tidak valid juga menyebabkan baris gagal diimpor.
+
+### 8.3 Kesimpulan
+
+Aturan ini menjaga agar edge hanya dibentuk dari putusan dengan jenis narkotika yang sama dan berat barang bukti yang valid. Penanganan atribut kosong mencegah nilai yang tidak valid digunakan dalam perhitungan bobot Graph.
