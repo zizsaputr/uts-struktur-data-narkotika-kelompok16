@@ -134,3 +134,65 @@ Algoritma Kruskal mengurutkan edge berdasarkan bobot terkecil, kemudian memilih 
 
 Pengujian menunjukkan bahwa implementasi Graph, BFS, DFS, dan Kruskal berjalan sesuai skenario yang diuji. Graph dapat menangani beberapa komponen terpisah dan vertex terisolasi. Kruskal menghasilkan Minimum Spanning Forest karena graph dataset tidak terhubung seluruhnya.
 
+
+## 6. Trace Pengujian Operasi Graph
+
+Pengujian dilakukan menggunakan empat vertex: A, B, C, dan D.
+
+### 6.1 Pengujian Siklus
+
+Dibuat tiga edge:
+- A -- B dengan bobot 1.
+- B -- C dengan bobot 2.
+- C -- A dengan bobot 3.
+
+Ketiga edge membentuk siklus A-B-C-A.
+
+Hasil:
+- BFS dari A: A, B, C.
+- DFS dari A: A, B, C.
+- Tidak ada vertex yang dikunjungi lebih dari satu kali.
+
+### 6.2 Pengujian Edge Duplikat dan Input Tidak Valid
+
+Pengujian mencoba menambahkan:
+- Edge A-B yang sudah tersedia.
+- Self-loop A-A.
+- Bobot negatif.
+- Bobot NaN.
+- Bobot positif tak hingga.
+
+Seluruh input tersebut ditolak dan jumlah edge tetap 3.
+
+### 6.3 Pengujian Penghapusan Edge
+
+Edge A-B dihapus.
+
+Hasil:
+- Edge A-B tidak tersedia dari sisi A.
+- Edge B-A tidak tersedia dari sisi B.
+- Jumlah edge tersisa 2.
+
+### 6.4 Pengujian Penghapusan Vertex
+
+Vertex B kemudian dihapus.
+
+Hasil:
+- Vertex B tidak lagi tersedia.
+- Edge yang terhubung dengan B ikut dihapus.
+- Edge A-C tetap tersedia.
+- Tidak ditemukan edge yang menunjuk ke vertex yang sudah tidak ada.
+
+Vertex C kemudian dihapus dan seluruh edge yang terhubung dengannya ikut dibersihkan.
+
+### 6.5 Pengujian Input Penghapusan yang Tidak Ada
+
+Penghapusan vertex Z dan edge A-Z tidak menyebabkan kerusakan pada Graph.
+
+### 6.6 Ringkasan Hasil
+
+Sebanyak 17 pemeriksaan otomatis berhasil dijalankan pada GraphOperationTest.
+
+Pemeriksaan mencakup penambahan vertex, pencarian vertex, siklus, BFS, DFS, penolakan input tidak valid, penghapusan edge, penghapusan vertex, serta pemeriksaan edge menggantung.
+
+Seluruh pemeriksaan menghasilkan status LULUS.
