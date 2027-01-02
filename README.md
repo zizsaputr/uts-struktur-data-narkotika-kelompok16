@@ -1,4 +1,4 @@
-# Sistem Pengelolaan Putusan Pengadilan Narkotika
+﻿# Sistem Pengelolaan Putusan Pengadilan Narkotika
 
 ## Deskripsi Proyek
 
@@ -35,57 +35,57 @@ Dataset utama berada di `data/putusan-50.csv` dan berisi 50 data putusan dengan 
 Dokumentasi asal data tersedia di `docs/data-provenance.csv`. Nilai berat barang bukti yang kosong diperlakukan sebagai data tidak tersedia, bukan otomatis dianggap nol.
 
 ## Struktur Folder
-## Struktur Folder
 
 ```text
 uts-struktur-data-narkotika-kelompok16/
-├── data/
-│   └── putusan-50.csv
-│
-├── docs/
-│   ├── adr/
-│   │   ├── 0001-penggunaan-linked-list.md
-│   │   ├── 0002-penggunaan-queue.md
-│   │   ├── 0003-penggunaan-tree-bst-avl.md
+â”œâ”€â”€ data/
+â”‚   â””â”€â”€ putusan-50.csv
+â”‚
+â”œâ”€â”€ docs/
+â”‚   â”œâ”€â”€ adr/
+â”‚   â”‚   â”œâ”€â”€ 0001-penggunaan-linked-list.md
+â”‚   â”‚   â”œâ”€â”€ 0002-penggunaan-queue.md
+â”‚   â”‚   â”œâ”€â”€ 0003-penggunaan-tree-bst-avl.md
 │   │   └── 0004-penggunaan-graph-mst.md
-│   │
-│   ├── demo/
-│   │   └── demo-skenario.md
-│   │
-│   ├── diagrams/
-│   │   ├── diagram-tree-bst-avl.md
-│   │   └── diagram-graph-mst.md
-│   │
-│   ├── trace/
-│   │   └── trace-graph.md
-│   │
-│   ├── data-provenance.csv
-│   └── TESTING_REPORT.md
-│
-├── src/
-│   └── main/
-│       └── java/
-│           ├── audit/
-│           ├── model/
-│           └── strukturdata/
-│               ├── graph/
-│               │   ├── GraphPutusan.java
-│               │   ├── KruskalMST.java
-│               │   ├── GraphIntegrationTest.java
-│               │   └── GraphExperimentTest.java
-│               │
-│               └── tree/
-│                   ├── BinaryTree.java
-│                   ├── BSTPutusan.java
-│                   ├── AVLPutusan.java
-│                   ├── AVLPutusanTest.java
-│                   └── TreeIntegrationTest.java
-│
-├── .gitignore
-├── AI_USAGE.md
-├── CONTRIBUTIONS.md
-├── README.md
-└── pom.xml
+â”‚   â”‚   â””â”€â”€ 0004-penggunaan-graph-mst.md
+â”‚   â”‚
+â”‚   â”œâ”€â”€ demo/
+â”‚   â”‚   â””â”€â”€ demo-skenario.md
+â”‚   â”‚
+â”‚   â”œâ”€â”€ diagrams/
+â”‚   â”‚   â”œâ”€â”€ diagram-tree-bst-avl.md
+â”‚   â”‚   â””â”€â”€ diagram-graph-mst.md
+â”‚   â”‚
+â”‚   â”œâ”€â”€ trace/
+â”‚   â”‚   â””â”€â”€ trace-graph.md
+â”‚   â”‚
+â”‚   â”œâ”€â”€ data-provenance.csv
+â”‚   â””â”€â”€ TESTING_REPORT.md
+â”‚
+â”œâ”€â”€ src/
+â”‚   â””â”€â”€ main/
+â”‚       â””â”€â”€ java/
+â”‚           â”œâ”€â”€ audit/
+â”‚           â”œâ”€â”€ model/
+â”‚           â””â”€â”€ strukturdata/
+â”‚               â”œâ”€â”€ graph/
+â”‚               â”‚   â”œâ”€â”€ GraphPutusan.java
+â”‚               â”‚   â”œâ”€â”€ KruskalMST.java
+â”‚               â”‚   â”œâ”€â”€ GraphIntegrationTest.java
+â”‚               â”‚   â””â”€â”€ GraphExperimentTest.java
+â”‚               â”‚
+â”‚               â””â”€â”€ tree/
+â”‚                   â”œâ”€â”€ BinaryTree.java
+â”‚                   â”œâ”€â”€ BSTPutusan.java
+â”‚                   â”œâ”€â”€ AVLPutusan.java
+â”‚                   â”œâ”€â”€ AVLPutusanTest.java
+â”‚                   â””â”€â”€ TreeIntegrationTest.java
+â”‚
+â”œâ”€â”€ .gitignore
+â”œâ”€â”€ AI_USAGE.md
+â”œâ”€â”€ CONTRIBUTIONS.md
+â”œâ”€â”€ README.md
+â””â”€â”€ pom.xml
 ```
 
 ## Cara Menjalankan

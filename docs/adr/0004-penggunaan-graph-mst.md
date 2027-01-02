@@ -1,4 +1,4 @@
-# ADR 0004: Penggunaan Graph, BFS, DFS, dan Kruskal MST
+﻿# ADR 0004: Penggunaan Graph, BFS, DFS, dan Kruskal MST
 
 - **Status:** Accepted
 - **Tanggal:** 26 Desember 2026
@@ -45,4 +45,4 @@ Pencarian Minimum Spanning Tree menggunakan algoritma Kruskal dan Disjoint Set. 
 Diterapkan pada:
 - `strukturdata.graph.GraphPutusan`
 - `strukturdata.graph.KruskalMST`
-- Menu Graph, BFS, DFS, dan Kruskal pada `strukturdata.PputusanManager`.
+- Menu Graph, BFS, DFS, dan Kruskal pada `strukturdata.PutusanManager`.

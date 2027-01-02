@@ -1,36 +1,31 @@
-# AI Usage Documentation
+﻿# AI USAGE
 
 ## Informasi Proyek
-
-**Nama Proyek:** Sistem Pengelolaan Putusan Pengadilan Narkotika
-
-**Mata Kuliah:** Struktur Data
+- Proyek: Sistem Pengelolaan Putusan Pengadilan Narkotika
+- Mata Kuliah: Struktur Data
+- Anggota yang mencatat penggunaan AI: Abdul Aziz Saputra
+- Alat AI: ChatGPT
 
 ## Tujuan Penggunaan AI
+AI digunakan sebagai alat bantu untuk memahami konsep, mendiskusikan rancangan, memahami error, menyusun skenario pengujian, dan merapikan dokumentasi.
 
-AI digunakan sebagai alat bantu pembelajaran untuk memahami konsep struktur data, membantu pengembangan kode, menyusun skenario pengujian, mengatasi kesalahan program, dan menyusun dokumentasi proyek.
+AI bukan pengganti pemahaman dan tanggung jawab anggota. Kode dan hasil yang diadopsi harus diperiksa serta diuji kembali.
 
 ## Catatan Penggunaan AI
 
-| No. | Tanggal | Alat AI | Tujuan Penggunaan | Hasil dan Verifikasi |
-|---|---|---|---|---|
-| 1 | 08-11-2026 | ChatGPT | Memahami kebutuhan fitur Audit Riwayat Aktivitas | Digunakan sebagai panduan pengembangan |
-| 2 | 08-11-2026 | ChatGPT | Membantu penyusunan kode AuditHistory, AuditLog, dan AuditService | Kode diperiksa melalui IntelliJ IDEA |
-| 3 | 08-11-2026 | ChatGPT | Membantu pembuatan dan pengujian AuditTest | Pengujian berhasil dijalankan melalui IntelliJ IDEA |
-| 4 | 08-11-2026 | ChatGPT | Membantu memahami Git, branch, commit, push, dan pull request | Perintah dijalankan dan hasilnya diperiksa |
-| 5 | 08-11-2026 | ChatGPT | Membantu penyusunan pengujian integrasi IntegrasiTest | Pengujian berhasil dijalankan menggunakan JDK 17 |
-| 6 | 08-11-2026 | ChatGPT | Membantu proses kompilasi seluruh file Java | Seluruh file Java berhasil dikompilasi tanpa error |
-| 7 | 08-11-2026 | ChatGPT | Membantu pemeriksaan hasil pengujian struktur data, Queue, Audit, dan integrasi | Hasil pengujian diperiksa melalui output program |
-| 8 | 26-12-2026 | ChatGPT | Membantu memahami dan mengimplementasikan Binary Tree, BST, dan AVL | Diperiksa melalui pengujian rotasi, pencarian, penghapusan, dan integrasi |
-| 9 | 26-12-2026 | ChatGPT | Membantu memahami Graph, BFS, DFS, dan Kruskal MST | Diperiksa melalui pengujian integrasi dan eksperimen 10, 25, dan 50 data |
-| 10 | 26-12-2026 | ChatGPT | Membantu implementasi dan pemahaman Composite Index | Diperiksa melalui pencarian berdasarkan jenis narkotika dan nama pengadilan |
-| 11 | 26-12-2026 | ChatGPT | Membantu penyusunan dokumentasi ADR dan laporan pengujian | Dokumen disesuaikan dengan implementasi dan hasil pengujian proyek |
-| 12 | 26-12-2026 | ChatGPT | Membantu dokumentasi kontribusi anggota dan penggunaan AI | Dokumen diperbarui sesuai pekerjaan proyek |
+| Tanggal | Anggota | Alat | Ringkasan tujuan/prompt | Bagian yang digunakan dan perubahan | Verifikasi |
+|---|---|---|---|---|---|
+| 08-11-2026 | Abdul Aziz Saputra | ChatGPT | Memahami fitur pencarian, filter, sorting, agregasi, ekspor, dan audit pada aplikasi | Menggunakan saran sebagai panduan pengembangan dan perbaikan fitur | Kompilasi Java dan pengujian fitur |
+| 26-12-2026 | Abdul Aziz Saputra | ChatGPT | Memahami integrasi Tree, BST, AVL, Graph, BFS, DFS, dan Kruskal | Menggunakan penjelasan konsep, bantuan debugging, dan rancangan pengujian; implementasi disesuaikan dengan source code proyek | Kompilasi JDK 17 dan pengujian kelas Tree/Graph |
+| 27-12-2026 | Abdul Aziz Saputra | ChatGPT | Membantu menyusun laporan eksperimen, diagram, ADR, dan trace algoritma | Menggunakan bantuan untuk merapikan penjelasan teknis dan dokumentasi | Membandingkan dokumentasi dengan hasil output pengujian |
+| 02-01-2027 | Abdul Aziz Saputra | ChatGPT | Membantu pengujian operasi Graph dan melengkapi trace BFS/DFS serta aturan edge dan nilai kosong CSV | Menggunakan panduan untuk menyusun pengujian dan dokumentasi; perubahan disimpan melalui commit terpisah | Pengujian Graph dan pemeriksaan hasil commit/push GitHub |
 
-## Tanggung Jawab Anggota
+## Ringkasan Verifikasi
+- Saran AI tidak langsung dianggap benar tanpa pemeriksaan.
+- Kode diperiksa melalui kompilasi menggunakan JDK 17.
+- Hasil algoritma diperiksa melalui kelas pengujian dan output program.
+- Dokumentasi disesuaikan dengan implementasi serta hasil yang benar-benar tercatat.
+- Riwayat perubahan dapat diperiksa melalui GitHub.
 
-Anggota kelompok bertanggung jawab memahami, memeriksa, dan menguji kode serta dokumentasi sebelum digunakan dalam proyek.
-
-AI digunakan sebagai alat bantu, bukan pengganti pemahaman dan tanggung jawab anggota kelompok. Setiap hasil bantuan AI perlu diperiksa kembali melalui proses kompilasi, pengujian, dan pemeriksaan kesesuaian dengan kebutuhan proyek.
-
-Penggunaan AI dicatat secara transparan sesuai kontribusi yang sebenarnya.
+## Tanggung Jawab Akademik
+Anggota kelompok bertanggung jawab memahami kode, algoritma, hasil pengujian, dan dokumentasi yang dikumpulkan. Penggunaan AI dicatat secara transparan dan tidak digunakan untuk memalsukan data, kontribusi, atau hasil pengujian.
