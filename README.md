@@ -46,7 +46,6 @@ uts-struktur-data-narkotika-kelompok16/
 â”‚   â”‚   â”œâ”€â”€ 0001-penggunaan-linked-list.md
 â”‚   â”‚   â”œâ”€â”€ 0002-penggunaan-queue.md
 â”‚   â”‚   â”œâ”€â”€ 0003-penggunaan-tree-bst-avl.md
-│   │   └── 0004-penggunaan-graph-mst.md
 â”‚   â”‚   â””â”€â”€ 0004-penggunaan-graph-mst.md
 â”‚   â”‚
 â”‚   â”œâ”€â”€ demo/
@@ -134,3 +133,4 @@ Pengujian CSV dan fitur lainnya tersedia pada package `strukturdata`.
 ## Repository
 
 https://github.com/zizsaputr/uts-struktur-data-narkotika-kelompok16
+
